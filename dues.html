@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h3>Due list &amp; reminders</h3>
+<table class="table table-striped"><thead><tr><th>Customer</th><th>Mobile</th><th>Outstanding</th><th>Last credit</th><th>Due date</th><th>Status</th><th></th></tr></thead>
+{% for c, b, last, due, st in rows %}<tr><td><a href="/statement/{{ c.pk }}/">{{ c.name }}</a></td><td>{{ c.mobile }}</td><td>₹{{ b }}</td><td>{{ last|default:"-" }}</td><td>{{ due }}</td>
+<td><span class="badge {% if st == 'Overdue' %}text-bg-danger{% else %}text-bg-warning{% endif %}">{{ st }}</span></td>
+<td class="text-nowrap"><a class="btn btn-sm btn-success" target="_blank" href="/remind/{{ c.pk }}/whatsapp/">WhatsApp</a> <a class="btn btn-sm btn-outline-success" href="/remind/{{ c.pk }}/sms/">SMS</a> <a class="btn btn-sm btn-outline-secondary" href="tel:+91{{ c.mobile }}">Call</a></td></tr>
+{% empty %}<tr><td colspan="7">No pending dues.</td></tr>{% endfor %}</table>{% endblock %}

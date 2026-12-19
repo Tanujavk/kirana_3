@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="d-flex justify-content-between"><h3>Statement: {{ c.name }}</h3><div class="noprint"><button class="btn btn-outline-success" onclick="print()">Print / save PDF</button> <a class="btn btn-outline-success" href="?csv=1">Download Excel (CSV)</a></div></div>
+<p>Mobile: {{ c.mobile }} | Previous balance: ₹{{ c.previous_balance }} | Total credit: ₹{{ tc }} | Total paid: ₹{{ tp }} | <b>Remaining balance: ₹{{ bal }}</b></p>
+<table class="table table-striped"><thead><tr><th>Date</th><th>Type</th><th>Detail</th><th>Credit</th><th>Payment</th><th>Balance</th></tr></thead>
+{% for d, t, n, cr, pa, b in rows %}<tr><td>{{ d }}</td><td>{{ t }}</td><td>{{ n }}</td><td>{{ cr }}</td><td>{{ pa }}</td><td>{{ b }}</td></tr>{% empty %}<tr><td colspan="6">No transactions.</td></tr>{% endfor %}</table>
+{% if bal > 0 %}<a class="btn btn-success noprint" href="/remind/{{ c.pk }}/whatsapp/" target="_blank">WhatsApp reminder</a>{% endif %}{% endblock %}

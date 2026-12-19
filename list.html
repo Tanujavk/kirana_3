@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="d-flex justify-content-between flex-wrap gap-2 mb-3"><h3>{{ title }}</h3>
+<form class="d-flex gap-2"><input name="q" value="{{ q }}" class="form-control" placeholder="Search"><button class="btn btn-outline-success">Search</button><a class="btn btn-success text-nowrap" href="/{{ kind }}/add/">Add new</a></form></div>
+<div class="table-responsive"><table class="table table-striped"><thead><tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for o, cells in rows %}<tr>{% for x in cells %}<td>{{ x }}</td>{% endfor %}<td class="text-end text-nowrap">
+{% if kind == 'customers' %}<a href="/statement/{{ o.pk }}/">Ledger</a> {% endif %}
+{% if mutable %}<a href="/{{ kind }}/{{ o.pk }}/edit/">Edit</a>
+<form method="post" action="/{{ kind }}/{{ o.pk }}/delete/" class="d-inline" onsubmit="return confirm('Delete this record?')">{% csrf_token %}<button class="btn btn-link text-danger p-0 align-baseline">Delete</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="9">No records yet. Use Add new to create the first one.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

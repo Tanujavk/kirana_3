@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}<h3 class="mb-3">Dashboard</h3>
+<div class="row g-3 mb-4">{% for k, v in cards %}<div class="col-6 col-lg-2"><div class="border rounded p-3 bg-white"><div class="text-muted small">{{ k }}</div><div class="card-n">{{ v }}</div></div></div>{% endfor %}</div>
+<div class="row g-4"><div class="col-lg-7"><h5>Credit vs payments by month</h5><canvas id="ch" height="120"></canvas></div>
+<div class="col-lg-5"><h5>Customers with pending payments</h5><table class="table table-sm">{% for c, b in pending %}<tr><td><a href="/statement/{{ c.pk }}/">{{ c.name }}</a></td><td class="text-end">₹{{ b }}</td></tr>{% empty %}<tr><td>Nobody owes you anything.</td></tr>{% endfor %}</table></div>
+<div class="col-lg-6"><h5>Recent transactions</h5><table class="table table-sm">{% for d, n, t, a in tx %}<tr><td>{{ d }}</td><td>{{ n }}</td><td>{{ t }}</td><td class="text-end">₹{{ a }}</td></tr>{% empty %}<tr><td>No transactions yet.</td></tr>{% endfor %}</table></div>
+<div class="col-lg-3"><h5>Low stock</h5><ul class="list-unstyled">{% for p in low %}<li>{{ p.name }}: {{ p.qty }}</li>{% empty %}<li>All stocked.</li>{% endfor %}</ul></div>
+<div class="col-lg-3"><h5>Expiring in 30 days</h5><ul class="list-unstyled">{% for p in expiring %}<li>{{ p.name }}: {{ p.expiry }}</li>{% empty %}<li>None.</li>{% endfor %}</ul></div>
+<div class="col-12"><h5>Recent customers</h5>{% for c in recent %}<span class="badge text-bg-success me-1">{{ c.name }}</span>{% empty %}No customers yet.{% endfor %}</div></div>
+{{ chart|json_script:"chartdata" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>const d=JSON.parse(document.getElementById('chartdata').textContent);
+new Chart(document.getElementById('ch'),{type:'bar',data:{labels:d.labels,datasets:[{label:'Credit',data:d.credit,backgroundColor:'#14532d'},{label:'Payments',data:d.payment,backgroundColor:'#86efac'}]}});</script>{% endblock %}

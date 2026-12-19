@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h3>Reports (CSV, opens in Excel)</h3>
+<form method="get" class="row g-2 mb-4 col-md-8" id="rf"><div class="col"><label>From</label><input type="date" name="from" value="{{ today|date:'Y-m-d' }}" class="form-control"></div><div class="col"><label>To</label><input type="date" name="to" value="{{ today|date:'Y-m-d' }}" class="form-control"></div></div>
+<p>Date range applies to the credit and payment reports. Daily = same from/to. Monthly = first to last day of the month.</p>
+<div class="d-flex gap-2 flex-wrap"><button class="btn btn-success" onclick="go('credits')">Credit report</button><button class="btn btn-success" onclick="go('payments')">Payment report</button>
+<a class="btn btn-outline-success" href="/report/outstanding/">Customer outstanding</a><a class="btn btn-outline-success" href="/report/stock/">Stock availability</a><a class="btn btn-outline-success" href="/report/lowstock/">Low stock</a></div>
+<script>function go(n){const f=document.getElementById('rf');location='/report/'+n+'/?from='+f.from.value+'&to='+f.to.value}</script>{% endblock %}

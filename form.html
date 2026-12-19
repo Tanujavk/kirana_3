@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h3>{{ title }}</h3>
+<form method="post" class="col-md-6">{% csrf_token %}{{ form.as_div }}<button class="btn btn-success mt-3">Save</button> <a href="{{ back }}" class="btn btn-link mt-3">Cancel</a></form>{% endblock %}
